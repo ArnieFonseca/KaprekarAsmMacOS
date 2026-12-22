@@ -41,8 +41,8 @@
     bl _intToString 
 .endm
 
-.macro sort var
-    getaddr x1, strValue            // Get the buffer address
+.macro sort buffer, var
+    getaddr x1, \buffer             // Get the buffer address
     mov x2, \var                    // Set the flag to ASCENDING/DESCENDING sorting
     bl _sort                        // Call sort function
 .endm

@@ -30,8 +30,7 @@ _main:
     write  initFormat               // Display Init format with its value
     ldr x0,  [sp,#MAIN.INIT_VALUE]  // Get the Initial Value
     intToString strValue, x0        // Convert to string
-    write  strValue                 // Display converted value
-    write  crlf
+    writeLine  strValue                 // Display converted value
   
  .main_loop:
     ldr x0,  [sp,#MAIN.PV_VALUE]    // Retrieve the processing value to process LB
@@ -44,7 +43,7 @@ _main:
     add w3,w3,#0x01                 // Increment counter
     str w3, [sp,#MAIN.COUNTER]      // Save the incremented counter
 
-    sort ASCENDING  
+    sort strValue, ASCENDING  
     stringToInt strValue            // Convert sorted ascending value to an integer
     str w0, [sp,#MAIN.LB_VALUE]     // Save the LB integer in local variable  
     write  strValue                 // Display the ascending sorted value
@@ -53,7 +52,7 @@ _main:
       
     ldr x0,  [sp,#MAIN.PV_VALUE]    // Retrieve the processing value to process LB
 
-    sort DESCENDING
+    sort strValue, DESCENDING
     stringToInt strValue            // Convert sorted descending value to an integer
     str w0, [sp,#MAIN.UB_VALUE]     // Save the UB integer in local variable
     write  strValue                 // Display the descending sorted value
